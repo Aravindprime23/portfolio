@@ -5,6 +5,9 @@ import { Flow } from "@/components/Flow";
 import { Tag } from "@/components/Tag";
 import { caseStudies, profile } from "@/lib/content";
 
+// Only the case studies below exist; any other slug is a plain 404.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
 }
