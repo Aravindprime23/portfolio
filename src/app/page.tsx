@@ -1,65 +1,142 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Tag } from "@/components/Tag";
+import { caseStudies, experience, otherProjects, profile, skills, stats } from "@/lib/content";
+
+function SectionTitle({ id, children }: { id?: string; children: React.ReactNode }) {
+  return (
+    <h2 id={id} className="mb-6 scroll-mt-20 font-mono text-sm uppercase tracking-widest text-accent">
+      {children}
+    </h2>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
+    <>
+      <section className="py-16 sm:py-24">
+        <p className="mb-3 font-mono text-sm text-accent">
+          {profile.role} · {profile.location}
+        </p>
+        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{profile.name}</h1>
+        <p className="mt-4 max-w-2xl text-xl text-foreground/90">{profile.tagline}</p>
+        <p className="mt-4 max-w-2xl leading-relaxed text-muted">{profile.intro}</p>
+        <div className="mt-8 flex flex-wrap gap-3 text-sm">
+          <a href={`mailto:${profile.email}`} className="rounded-md bg-accent px-4 py-2 font-semibold text-background hover:opacity-90">
+            Email me
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+          <a href={profile.resume} className="rounded-md border border-border px-4 py-2 hover:border-accent">
+            Download resume
           </a>
+          <a href={profile.github} className="rounded-md border border-border px-4 py-2 hover:border-accent">
+            GitHub
+          </a>
+          {profile.linkedin && (
+            <a href={profile.linkedin} className="rounded-md border border-border px-4 py-2 hover:border-accent">
+              LinkedIn
+            </a>
+          )}
         </div>
-      </main>
-    </div>
+        <dl className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label} className="rounded-lg border border-border bg-surface p-4">
+              <dt className="sr-only">{s.label}</dt>
+              <dd className="text-2xl font-bold text-accent">{s.value}</dd>
+              <dd className="mt-1 text-xs text-muted">{s.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="py-12">
+        <SectionTitle id="work">Selected AI work</SectionTitle>
+        <div className="grid gap-4">
+          {caseStudies.map((c) => (
+            <Link
+              key={c.slug}
+              href={`/projects/${c.slug}`}
+              className="group rounded-xl border border-border bg-surface p-6 transition-colors hover:border-accent"
+            >
+              <h3 className="text-xl font-semibold group-hover:text-accent">{c.name}</h3>
+              <p className="mt-2 leading-relaxed text-muted">{c.summary}</p>
+              <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                {c.highlights.map((h) => (
+                  <li key={h} className="text-foreground/90">
+                    <span className="text-accent">▸</span> {h}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {c.stack.map((t) => (
+                  <Tag key={t}>{t}</Tag>
+                ))}
+              </div>
+              <p className="mt-4 text-sm text-accent">Read case study →</p>
+            </Link>
+          ))}
+        </div>
+
+        <h3 className="mb-4 mt-12 font-semibold">More projects</h3>
+        <div className="grid gap-4 sm:grid-cols-3">
+          {otherProjects.map((p) => (
+            <div key={p.name} className="rounded-lg border border-border p-4">
+              <p className="font-semibold">{p.name}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{p.detail}</p>
+              <p className="mt-3 font-mono text-xs text-muted">{p.stack}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="py-12">
+        <SectionTitle>Skills</SectionTitle>
+        <div className="grid gap-6 sm:grid-cols-2">
+          {skills.map((s) => (
+            <div key={s.group}>
+              <p className="mb-2 font-semibold">{s.group}</p>
+              <div className="flex flex-wrap gap-2">
+                {s.items.map((i) => (
+                  <Tag key={i}>{i}</Tag>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="py-12">
+        <SectionTitle id="experience">Experience</SectionTitle>
+        <div className="grid gap-8">
+          {experience.map((e) => (
+            <div key={e.role} className="border-l-2 border-border pl-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <p className="font-semibold">
+                  {e.role} <span className="text-muted">· {e.company}</span>
+                </p>
+                <p className="font-mono text-xs text-muted">{e.period}</p>
+              </div>
+              <ul className="mt-3 grid gap-2 text-sm leading-relaxed text-muted">
+                {e.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="mt-8 text-sm text-muted">
+          B.Tech, Information Technology — Sri Krishna College of Technology, Coimbatore (2021–2025)
+        </p>
+      </section>
+
+      <section className="py-16 text-center">
+        <h2 className="text-2xl font-bold">Hiring for an AI engineering role?</h2>
+        <p className="mt-2 text-muted">I&apos;d like to hear about it.</p>
+        <a
+          href={`mailto:${profile.email}`}
+          className="mt-6 inline-block rounded-md bg-accent px-5 py-2.5 font-semibold text-background hover:opacity-90"
+        >
+          {profile.email}
+        </a>
+      </section>
+    </>
   );
 }
