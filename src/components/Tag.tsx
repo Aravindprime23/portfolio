@@ -1,7 +1,3 @@
 export function Tag({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="rounded-md border border-border px-2 py-0.5 font-mono text-xs text-muted">
-      {children}
-    </span>
-  );
+  return <span className="rounded-full border border-border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-muted">{children}</span>;
 }

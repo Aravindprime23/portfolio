@@ -45,7 +45,7 @@ export const experience = [
   {
     role: "Software Developer",
     company: "HiBiz Solutions Pvt. Ltd.",
-    period: "May 2025 – Present",
+    period: "May 2025 - Present",
     points: [
       "Built and shipped 4 LLM-powered products: an AI interview platform, a Google ADK agent platform, an MCP-enabled PM dashboard, and a CRM with AI email drafting.",
       "Integrated Azure OpenAI GPT-4.1, Google Gemini, and Amazon Bedrock for question generation, answer evaluation, resume parsing, and streaming chat.",
@@ -56,7 +56,7 @@ export const experience = [
   {
     role: "Web Development Intern",
     company: "Firmware (Remote)",
-    period: "Nov 2023 – Dec 2023",
+    period: "Nov 2023 - Dec 2023",
     points: ["Built responsive web applications with HTML, CSS, and JavaScript."],
   },
 ];
@@ -79,7 +79,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "assessq",
-    name: "AssessQ — AI Technical Interviewer",
+    name: "AssessQ - AI Technical Interviewer",
     summary:
       "An adaptive AI interviewer for campus recruitment that runs first-round technical screening without a human in the loop.",
     stack: ["Python", "FastAPI", "Azure OpenAI GPT-4.1", "MongoDB Atlas", "React 19", "TypeScript"],
@@ -91,14 +91,14 @@ export const caseStudies: CaseStudy[] = [
       { title: "Resume in", detail: "PDF/DOCX parsed; GPT-4.1 extracts skills and projects as JSON" },
       { title: "Plan", detail: "Candidate picks subjects and projects to be assessed on" },
       { title: "Ask", detail: "Topic picked at the current level; GPT-4.1 writes the question" },
-      { title: "Judge", detail: "GPT-4.1 scores the answer 0–5 per factor; 1.5–2.5 triggers a follow-up" },
-      { title: "Adapt", detail: "≥75% moves up a level, ≤40% moves down, until ceiling and floor are found" },
+      { title: "Judge", detail: "GPT-4.1 scores the answer 05 per factor; 1.52.5 triggers a follow-up" },
+      { title: "Adapt", detail: ">=75% moves up a level, <=40% moves down, until ceiling and floor are found" },
       { title: "Report", detail: "Weighted scores across sessions become a percentage and a verdict" },
     ],
     decisions: [
       {
         title: "Binary search over difficulty, not a fixed question set",
-        body: "Each subject starts at level 3 and moves up on mastery (≥75%) or down on failure (≤40%). The session ends once both a ceiling and a floor are confirmed, so strong and weak candidates both finish in few questions.",
+        body: "Each subject starts at level 3 and moves up on mastery (>=75%) or down on failure (<=40%). The session ends once both a ceiling and a floor are confirmed, so strong and weak candidates both finish in few questions.",
       },
       {
         title: "Pre-seeded topics to cut LLM calls by ~99%",
@@ -147,7 +147,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "Pick the pattern by task shape",
-        body: "Sequential pipelines for staged work (validate → score → recommend leads), loop agents for generate → review → refine, and hierarchical delegation when a coordinator routes to specialists.",
+        body: "Sequential pipelines for staged work (validate -> score -> recommend leads), loop agents for generate -> review -> refine, and hierarchical delegation when a coordinator routes to specialists.",
       },
       {
         title: "Tools behind MCP",
@@ -210,16 +210,16 @@ export const otherProjects = [
   {
     name: "SalesFlow Pro CRM",
     detail: "Full-stack B2B CRM (~75K lines of code) with Gemini email drafting, a Google ADK agent, Azure SSO and Outlook Calendar sync.",
-    stack: "FastAPI · PostgreSQL · React · Gemini",
+    stack: "FastAPI / PostgreSQL / React / Gemini",
   },
   {
     name: "ERP Simulator & Data Engine",
     detail: "Runs 37 ERP routines on Snowflake through a 34-endpoint API, plus a Python engine that simulates a fiscal year of data across 93 tables.",
-    stack: "TypeScript · Snowflake · Python · PostgreSQL",
+    stack: "TypeScript / Snowflake / Python / PostgreSQL",
   },
   {
     name: "College Enquiry Chatbot",
     detail: "NLP chatbot for admission queries with speech-to-text input. Academic project.",
-    stack: "PyTorch · NLTK · SQLite",
+    stack: "PyTorch / NLTK / SQLite",
   },
 ];

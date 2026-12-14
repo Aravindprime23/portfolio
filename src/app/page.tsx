@@ -2,141 +2,19 @@ import Link from "next/link";
 import { Tag } from "@/components/Tag";
 import { caseStudies, experience, otherProjects, profile, skills, stats } from "@/lib/content";
 
-function SectionTitle({ id, children }: { id?: string; children: React.ReactNode }) {
-  return (
-    <h2 id={id} className="mb-6 scroll-mt-20 font-mono text-sm uppercase tracking-widest text-accent">
-      {children}
-    </h2>
-  );
+function ArrowUpRight() { return <span aria-hidden="true">-&gt;</span>; }
+
+function SectionHeading({ number, title, intro, id }: { number: string; title: string; intro?: string; id?: string }) {
+  return <div id={id} className="section-rule mb-8 flex scroll-mt-28 flex-col gap-3 pt-4 sm:flex-row sm:items-start sm:justify-between"><div className="flex items-center gap-3"><span className="section-number">{number}</span><h2 className="text-sm font-semibold uppercase tracking-[.18em] text-accent">{title}</h2></div>{intro && <p className="max-w-md text-sm leading-relaxed text-muted sm:text-right">{intro}</p>}</div>;
 }
 
 export default function Home() {
-  return (
-    <>
-      <section className="py-16 sm:py-24">
-        <p className="mb-3 font-mono text-sm text-accent">
-          {profile.role} · {profile.location}
-        </p>
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{profile.name}</h1>
-        <p className="mt-4 max-w-2xl text-xl text-foreground/90">{profile.tagline}</p>
-        <p className="mt-4 max-w-2xl leading-relaxed text-muted">{profile.intro}</p>
-        <div className="mt-8 flex flex-wrap gap-3 text-sm">
-          <a href={`mailto:${profile.email}`} className="rounded-md bg-accent px-4 py-2 font-semibold text-background hover:opacity-90">
-            Email me
-          </a>
-          <a href={profile.resume} className="rounded-md border border-border px-4 py-2 hover:border-accent">
-            Download resume
-          </a>
-          <a href={profile.github} className="rounded-md border border-border px-4 py-2 hover:border-accent">
-            GitHub
-          </a>
-          {profile.linkedin && (
-            <a href={profile.linkedin} className="rounded-md border border-border px-4 py-2 hover:border-accent">
-              LinkedIn
-            </a>
-          )}
-        </div>
-        <dl className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="rounded-lg border border-border bg-surface p-4">
-              <dt className="sr-only">{s.label}</dt>
-              <dd className="text-2xl font-bold text-accent">{s.value}</dd>
-              <dd className="mt-1 text-xs text-muted">{s.label}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <section className="py-12">
-        <SectionTitle id="work">Selected AI work</SectionTitle>
-        <div className="grid gap-4">
-          {caseStudies.map((c) => (
-            <Link
-              key={c.slug}
-              href={`/projects/${c.slug}`}
-              className="group rounded-xl border border-border bg-surface p-6 transition-colors hover:border-accent"
-            >
-              <h3 className="text-xl font-semibold group-hover:text-accent">{c.name}</h3>
-              <p className="mt-2 leading-relaxed text-muted">{c.summary}</p>
-              <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                {c.highlights.map((h) => (
-                  <li key={h} className="text-foreground/90">
-                    <span className="text-accent">▸</span> {h}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {c.stack.map((t) => (
-                  <Tag key={t}>{t}</Tag>
-                ))}
-              </div>
-              <p className="mt-4 text-sm text-accent">Read case study →</p>
-            </Link>
-          ))}
-        </div>
-
-        <h3 className="mb-4 mt-12 font-semibold">More projects</h3>
-        <div className="grid gap-4 sm:grid-cols-3">
-          {otherProjects.map((p) => (
-            <div key={p.name} className="rounded-lg border border-border p-4">
-              <p className="font-semibold">{p.name}</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{p.detail}</p>
-              <p className="mt-3 font-mono text-xs text-muted">{p.stack}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="py-12">
-        <SectionTitle>Skills</SectionTitle>
-        <div className="grid gap-6 sm:grid-cols-2">
-          {skills.map((s) => (
-            <div key={s.group}>
-              <p className="mb-2 font-semibold">{s.group}</p>
-              <div className="flex flex-wrap gap-2">
-                {s.items.map((i) => (
-                  <Tag key={i}>{i}</Tag>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="py-12">
-        <SectionTitle id="experience">Experience</SectionTitle>
-        <div className="grid gap-8">
-          {experience.map((e) => (
-            <div key={e.role} className="border-l-2 border-border pl-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="font-semibold">
-                  {e.role} <span className="text-muted">· {e.company}</span>
-                </p>
-                <p className="font-mono text-xs text-muted">{e.period}</p>
-              </div>
-              <ul className="mt-3 grid gap-2 text-sm leading-relaxed text-muted">
-                {e.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <p className="mt-8 text-sm text-muted">
-          B.Tech, Information Technology — Sri Krishna College of Technology, Coimbatore (2021–2025)
-        </p>
-      </section>
-
-      <section className="py-16 text-center">
-        <h2 className="text-2xl font-bold">Hiring for an AI engineering role?</h2>
-        <p className="mt-2 text-muted">I&apos;d like to hear about it.</p>
-        <a
-          href={`mailto:${profile.email}`}
-          className="mt-6 inline-block rounded-md bg-accent px-5 py-2.5 font-semibold text-background hover:opacity-90"
-        >
-          {profile.email}
-        </a>
-      </section>
-    </>
-  );
+  return <>
+    <section className="hero-grid relative grid gap-12 py-20 sm:py-28 lg:grid-cols-[1.18fr_.82fr] lg:items-center lg:gap-16 lg:py-32"><div className="hero-glow" /><div className="relative z-[1]"><div className="mb-7 flex flex-wrap items-center gap-3 text-sm text-muted"><span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-3 py-1.5 font-mono text-xs text-accent"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" /> Open to AI engineering roles</span><span className="font-mono text-xs">{profile.location}</span></div><p className="eyebrow mb-5">{profile.role} / product-minded builder</p><h1 className="hero-title font-semibold">I make <em>AI systems</em> useful.</h1><p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{profile.intro}</p><div className="mt-9 flex flex-wrap items-center gap-3"><a href="#work" className="rounded-full bg-accent px-5 py-3 text-sm font-semibold text-background hover:-translate-y-0.5 hover:bg-white">See selected work <ArrowUpRight /></a><a href={profile.resume} className="rounded-full border border-border px-5 py-3 text-sm text-foreground hover:border-accent hover:text-accent">Download resume <span aria-hidden="true">[download]</span></a></div><div className="mt-10 flex flex-wrap gap-5 font-mono text-xs text-muted"><a href={profile.github} target="_blank" rel="noreferrer" className="hover:text-accent">GitHub -&gt;</a><a href={`mailto:${profile.email}`} className="hover:text-accent">{profile.email}</a></div></div><div className="orb-card rounded-[2rem]"><div className="orb-grid" /><div className="float-label left-5 top-5">system status<strong>shipping</strong></div><div className="float-label bottom-5 right-5">current focus<strong>agentic products</strong></div><div className="absolute bottom-5 left-5 z-[2] font-mono text-[10px] uppercase tracking-[.16em] text-muted">LLM / API / PRODUCT</div></div></section>
+    <section className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-4">{stats.map((stat) => <div key={stat.label} className="bg-surface p-5 sm:p-6"><p className="text-2xl font-semibold tracking-tight text-accent sm:text-3xl">{stat.value}</p><p className="mt-2 max-w-[12rem] text-xs leading-relaxed text-muted">{stat.label}</p></div>)}</section>
+    <section id="work" className="py-24 sm:py-32"><SectionHeading number="01" title="Selected work" intro="A few systems I have taken from fuzzy problem to production workflow." /><div className="grid gap-5">{caseStudies.map((study, index) => <Link href={`/projects/${study.slug}`} key={study.slug} className="project-card group grid gap-6 rounded-2xl p-5 sm:p-7 lg:grid-cols-[.9fr_1.1fr] lg:p-8"><div className={`mini-visual mini-visual-${index === 1 ? "violet" : index === 2 ? "amber" : "mint"} rounded-xl`}><div className="terminal-line top-4"><span>01</span> / {study.slug}</div><div className="terminal-line bottom-4"><span>+</span> {study.highlights[0]}<br /><span>+</span> {study.highlights[1]}</div></div><div className="relative z-[1] flex flex-col justify-between"><div><div className="mb-5 flex items-center justify-between"><span className="project-index">0{index + 1} / CASE STUDY</span><span className="text-xl text-accent transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"><ArrowUpRight /></span></div><h3 className="max-w-xl text-2xl font-semibold tracking-tight sm:text-3xl">{study.name}</h3><p className="mt-4 max-w-xl leading-relaxed text-muted">{study.summary}</p></div><div className="mt-8"><div className="flex flex-wrap gap-2">{study.stack.slice(0, 4).map((item) => <Tag key={item}>{item}</Tag>)}</div><p className="mt-6 font-mono text-xs uppercase tracking-[.14em] text-accent">Read the build story <ArrowUpRight /></p></div></div></Link>)}</div><div className="mt-10 grid gap-4 sm:grid-cols-3">{otherProjects.map((project) => <div key={project.name} className="rounded-xl border border-border bg-surface/60 p-5 transition-colors hover:border-border-strong"><p className="font-semibold">{project.name}</p><p className="mt-3 text-sm leading-relaxed text-muted">{project.detail}</p><p className="mt-4 font-mono text-[10px] uppercase tracking-wider text-muted-dark">{project.stack}</p></div>)}</div></section>
+    <section id="about" className="py-20 sm:py-28"><SectionHeading number="02" title="How I work" intro="I like the space where product judgment, reliable APIs, and model behavior meet." /><div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr]"><p className="max-w-md text-3xl font-medium leading-tight tracking-tight sm:text-4xl">Good AI products feel <span className="text-accent">clear, fast, and quietly capable.</span></p><div className="grid gap-8 sm:grid-cols-2">{skills.slice(0, 4).map((skill, index) => <div key={skill.group} className="border-t border-border pt-4"><div className="mb-3 flex items-center justify-between"><h3 className="font-semibold">{skill.group}</h3><span className="section-number">0{index + 1}</span></div><div className="flex flex-wrap gap-2">{skill.items.map((item) => <Tag key={item}>{item}</Tag>)}</div></div>)}</div></div></section>
+    <section id="experience" className="py-20 sm:py-28"><SectionHeading number="03" title="Experience" intro="A growing track record of shipping AI-powered software with teams." /><div className="grid gap-9">{experience.map((item) => <div key={item.role} className="timeline-item"><div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline"><h3 className="text-lg font-semibold">{item.role} <span className="font-normal text-muted">at {item.company}</span></h3><p className="font-mono text-xs text-muted">{item.period}</p></div><ul className="mt-4 grid max-w-3xl gap-2 text-sm leading-relaxed text-muted">{item.points.map((point) => <li key={point}>-&gt; {point}</li>)}</ul></div>)}</div><div className="mt-10 border-t border-border pt-5 text-sm text-muted"><span className="font-mono text-xs text-accent">EDUCATION</span><p className="mt-2">B.Tech, Information Technology - Sri Krishna College of Technology, Coimbatore (2021-2025)</p></div></section>
+    <section className="cta-panel my-16 rounded-2xl p-7 sm:my-24 sm:p-12"><div className="relative z-[1] max-w-2xl"><p className="eyebrow !text-background">04 / Contact</p><h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-6xl">Have a hard problem worth building?</h2><p className="mt-5 max-w-lg leading-relaxed text-background/70">I am interested in thoughtful teams building useful software with AI. Tell me what you are working on.</p><a href={`mailto:${profile.email}`} className="mt-8 inline-flex rounded-full bg-background px-5 py-3 text-sm font-semibold text-accent hover:bg-surface">Start a conversation <span className="ml-2">-&gt;</span></a></div></section>
+  </>;
 }
