@@ -1,20 +1,142 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Tag } from "@/components/Tag";
-import { caseStudies, experience, otherProjects, profile, skills, stats } from "@/lib/content";
+import { publicMetadata, PublicShell } from "@/components/PublicShell";
+import { CopyEmail } from "@/components/public/CopyEmail";
+import { FanOut } from "@/components/public/FanOut";
+import { Ladder } from "@/components/public/Ladder";
+import { McpPath } from "@/components/public/McpPath";
+import { PaymentRace } from "@/components/public/PaymentRace";
+import { ProjectName } from "@/components/public/ProjectName";
+import { SkillIndex } from "@/components/public/SkillIndex";
+import { TopicGrid } from "@/components/public/TopicGrid";
+import { caseStudies, experience, otherProjects, profile } from "@/lib/content";
 
-function ArrowUpRight() { return <span aria-hidden="true">-&gt;</span>; }
+export const metadata = publicMetadata(`${profile.name} - ${profile.role}`, profile.tagline, "/");
 
-function SectionHeading({ number, title, intro, id }: { number: string; title: string; intro?: string; id?: string }) {
-  return <div id={id} className="section-rule mb-8 flex scroll-mt-28 flex-col gap-3 pt-4 sm:flex-row sm:items-start sm:justify-between"><div className="flex items-center gap-3"><span className="section-number">{number}</span><h2 className="text-sm font-semibold uppercase tracking-[.18em] text-accent">{title}</h2></div>{intro && <p className="max-w-md text-sm leading-relaxed text-muted sm:text-right">{intro}</p>}</div>;
+const figures: Record<string, React.ReactNode> = {
+  thelayerup: <PaymentRace />,
+  assessq: <TopicGrid />,
+  "agent-platform": <FanOut />,
+  "pm-mcp": <McpPath />,
+};
+
+function Hero() {
+  return (
+    <section className="wrap hero">
+      <div>
+        <p className="role">{profile.role} in {profile.location}. Open to new roles.</p>
+        <h1>I make AI&nbsp;systems useful.</h1>
+        <p className="lead">{profile.intro}</p>
+        <div className="actions">
+          <a href={profile.resume} download className="button solid">Download résumé</a>
+          <a href="#work" className="button">See the work</a>
+        </div>
+      </div>
+      <Ladder />
+    </section>
+  );
+}
+
+function Work() {
+  return (
+    <section id="work" className="wrap">
+      <h2 className="sr-only">Selected work</h2>
+      {caseStudies.map(study => (
+        <article key={study.slug} id={study.slug} className="entry" data-study={study.slug}>
+          <h3><Link href={`/projects/${study.slug}`} transitionTypes={["open"]}><ProjectName slug={study.slug}>{study.short}</ProjectName></Link></h3>
+          <div className="entry-text">
+            <p className="decision">{study.decision}</p>
+            <p>{study.summary}</p>
+            <p className="stack">Built with {study.stack.slice(0, 5).join(", ")}.</p>
+            <Link href={`/projects/${study.slug}`} transitionTypes={["open"]} className="button" aria-label={`Read the ${study.short} case study`}>Read the case study</Link>
+          </div>
+          {study.site && (
+            <div className="print">
+              <Image src="/thelayerup-home.jpg" width={1320} height={840} alt="TheLayerUp storefront, featuring its printed lamps and custom designs" sizes="(min-width:1024px) 560px, 95vw" />
+            </div>
+          )}
+          {figures[study.slug]}
+        </article>
+      ))}
+      <h3 className="also">Also built</h3>
+      <div className="others">
+        {otherProjects.map(project => (
+          <div key={project.name}>
+            <h4>{project.name}</h4>
+            <p>{project.detail}</p>
+            <p className="stack">{project.stack.replaceAll(" / ", ", ")}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Experience() {
+  return (
+    <section id="experience" className="ink">
+      <div className="wrap">
+        <h2>Experience</h2>
+        {experience.map(job => (
+          <div key={job.role} className="job">
+            <div className="job-head">
+              <h3>{job.role}</h3>
+              <p>{job.company}</p>
+              <p>{job.period.replace(" - ", " to ")}</p>
+            </div>
+            <ul role="list">
+              {job.points.map(point => <li key={point.lead}><b>{point.lead}</b><span>{point.detail}</span></li>)}
+            </ul>
+          </div>
+        ))}
+        <div className="job">
+          <div className="job-head"><h3>Education</h3><p>2021 to 2025</p></div>
+          <ul role="list"><li><b>B.Tech, Information Technology</b><span>Sri Krishna College of Technology, Coimbatore</span></li></ul>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export default function Home() {
-  return <>
-    <section className="hero-grid relative grid gap-12 py-20 sm:py-28 lg:grid-cols-[1.18fr_.82fr] lg:items-center lg:gap-16 lg:py-32"><div className="hero-glow" /><div className="relative z-[1]"><div className="mb-7 flex flex-wrap items-center gap-3 text-sm text-muted"><span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-3 py-1.5 font-mono text-xs text-accent"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" /> Open to AI engineering roles</span><span className="font-mono text-xs">{profile.location}</span></div><p className="eyebrow mb-5">{profile.role} / product-minded builder</p><h1 className="hero-title font-semibold">I make <em>AI systems</em> useful.</h1><p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{profile.intro}</p><div className="mt-9 flex flex-wrap items-center gap-3"><a href="#work" className="rounded-full bg-accent px-5 py-3 text-sm font-semibold text-background hover:-translate-y-0.5 hover:bg-white">See selected work <ArrowUpRight /></a><a href={profile.resume} className="rounded-full border border-border px-5 py-3 text-sm text-foreground hover:border-accent hover:text-accent">Download resume <span aria-hidden="true">[download]</span></a></div><div className="mt-10 flex flex-wrap gap-5 font-mono text-xs text-muted"><a href={profile.github} target="_blank" rel="noreferrer" className="hover:text-accent">GitHub -&gt;</a><a href={`mailto:${profile.email}`} className="hover:text-accent">{profile.email}</a></div></div><div className="orb-card rounded-[2rem]"><div className="orb-grid" /><div className="float-label left-5 top-5">system status<strong>shipping</strong></div><div className="float-label bottom-5 right-5">current focus<strong>agentic products</strong></div><div className="absolute bottom-5 left-5 z-[2] font-mono text-[10px] uppercase tracking-[.16em] text-muted">LLM / API / PRODUCT</div></div></section>
-    <section className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-4">{stats.map((stat) => <div key={stat.label} className="bg-surface p-5 sm:p-6"><p className="text-2xl font-semibold tracking-tight text-accent sm:text-3xl">{stat.value}</p><p className="mt-2 max-w-[12rem] text-xs leading-relaxed text-muted">{stat.label}</p></div>)}</section>
-    <section id="work" className="py-24 sm:py-32"><SectionHeading number="01" title="Selected work" intro="A few systems I have taken from fuzzy problem to production workflow." /><div className="grid gap-5">{caseStudies.map((study, index) => <Link href={`/projects/${study.slug}`} key={study.slug} className="project-card group grid gap-6 rounded-2xl p-5 sm:p-7 lg:grid-cols-[.9fr_1.1fr] lg:p-8"><div className={`mini-visual mini-visual-${index === 1 ? "violet" : index === 2 ? "amber" : "mint"} rounded-xl`}><div className="terminal-line top-4"><span>01</span> / {study.slug}</div><div className="terminal-line bottom-4"><span>+</span> {study.highlights[0]}<br /><span>+</span> {study.highlights[1]}</div></div><div className="relative z-[1] flex flex-col justify-between"><div><div className="mb-5 flex items-center justify-between"><span className="project-index">0{index + 1} / CASE STUDY</span><span className="text-xl text-accent transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"><ArrowUpRight /></span></div><h3 className="max-w-xl text-2xl font-semibold tracking-tight sm:text-3xl">{study.name}</h3><p className="mt-4 max-w-xl leading-relaxed text-muted">{study.summary}</p></div><div className="mt-8"><div className="flex flex-wrap gap-2">{study.stack.slice(0, 4).map((item) => <Tag key={item}>{item}</Tag>)}</div><p className="mt-6 font-mono text-xs uppercase tracking-[.14em] text-accent">Read the build story <ArrowUpRight /></p></div></div></Link>)}</div><div className="mt-10 grid gap-4 sm:grid-cols-3">{otherProjects.map((project) => <div key={project.name} className="rounded-xl border border-border bg-surface/60 p-5 transition-colors hover:border-border-strong"><p className="font-semibold">{project.name}</p><p className="mt-3 text-sm leading-relaxed text-muted">{project.detail}</p><p className="mt-4 font-mono text-[10px] uppercase tracking-wider text-muted-dark">{project.stack}</p></div>)}</div></section>
-    <section id="about" className="py-20 sm:py-28"><SectionHeading number="02" title="How I work" intro="I like the space where product judgment, reliable APIs, and model behavior meet." /><div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr]"><p className="max-w-md text-3xl font-medium leading-tight tracking-tight sm:text-4xl">Good AI products feel <span className="text-accent">clear, fast, and quietly capable.</span></p><div className="grid gap-8 sm:grid-cols-2">{skills.slice(0, 4).map((skill, index) => <div key={skill.group} className="border-t border-border pt-4"><div className="mb-3 flex items-center justify-between"><h3 className="font-semibold">{skill.group}</h3><span className="section-number">0{index + 1}</span></div><div className="flex flex-wrap gap-2">{skill.items.map((item) => <Tag key={item}>{item}</Tag>)}</div></div>)}</div></div></section>
-    <section id="experience" className="py-20 sm:py-28"><SectionHeading number="03" title="Experience" intro="A growing track record of shipping AI-powered software with teams." /><div className="grid gap-9">{experience.map((item) => <div key={item.role} className="timeline-item"><div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline"><h3 className="text-lg font-semibold">{item.role} <span className="font-normal text-muted">at {item.company}</span></h3><p className="font-mono text-xs text-muted">{item.period}</p></div><ul className="mt-4 grid max-w-3xl gap-2 text-sm leading-relaxed text-muted">{item.points.map((point) => <li key={point}>-&gt; {point}</li>)}</ul></div>)}</div><div className="mt-10 border-t border-border pt-5 text-sm text-muted"><span className="font-mono text-xs text-accent">EDUCATION</span><p className="mt-2">B.Tech, Information Technology - Sri Krishna College of Technology, Coimbatore (2021-2025)</p></div></section>
-    <section className="cta-panel my-16 rounded-2xl p-7 sm:my-24 sm:p-12"><div className="relative z-[1] max-w-2xl"><p className="eyebrow !text-background">04 / Contact</p><h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-6xl">Have a hard problem worth building?</h2><p className="mt-5 max-w-lg leading-relaxed text-background/70">I am interested in thoughtful teams building useful software with AI. Tell me what you are working on.</p><a href={`mailto:${profile.email}`} className="mt-8 inline-flex rounded-full bg-background px-5 py-3 text-sm font-semibold text-accent hover:bg-surface">Start a conversation <span className="ml-2">-&gt;</span></a></div></section>
-  </>;
+  return (
+    <PublicShell>
+      <Hero />
+      <Work />
+      <Experience />
+      <section id="writing" className="wrap section">
+        <h2>Writing</h2>
+        <div className="essays">
+            <article>
+              <h3>Two payment signals, one stock update</h3>
+              <p>Suppose a customer pays for two lamps. The browser reports success just as a webhook arrives. Both carry valid evidence of the same payment. A separate read and write would let each handler see a pending order, then subtract two lamps. The result would be four lamps deducted for a sale of two.</p>
+              <p>In TheLayerUp, I made the update conditional on the order still being pending. The handler that changes the status also adjusts stock and coupon usage in that transaction. The other sees zero rows changed and stops. I can test the same rule by replaying a payment notification.</p>
+              <Link href="/projects/thelayerup">Explore the checkout flow</Link>
+            </article>
+            <article>
+              <h3>Which parts of an interview need a model?</h3>
+              <p>Two candidates can take very different paths through a Python interview and still cover the same topics. One might need a follow-up on list comprehensions. Another might be ready for a harder question. Both can start from the same list of topics.</p>
+              <p>I gave AssessQ reusable topic lists for common subjects and saved the lists generated for new ones. That cut topic-generation calls by about 99%. The interviewer still generates questions at the current difficulty and evaluates each answer separately.</p>
+              <Link href="/projects/assessq">Explore AssessQ</Link>
+            </article>
+        </div>
+      </section>
+      <section id="skills" className="wrap section">
+        <h2>Skills, and where I used them</h2>
+        <p className="lead">Pick an underlined skill to see the projects behind it.</p>
+        <SkillIndex />
+      </section>
+      <section id="contact" className="contact">
+        <div className="wrap">
+          <h2>Hiring an AI engineer?</h2>
+          <p className="lead">I’d love to hear what you’re building and which problems your team is working on.</p>
+          <a href={`mailto:${profile.email}`} className="address">{profile.email}</a>
+          <div className="actions">
+            <CopyEmail email={profile.email} />
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="button">LinkedIn</a>
+          </div>
+        </div>
+      </section>
+    </PublicShell>
+  );
 }
